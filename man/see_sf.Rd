@@ -6,6 +6,9 @@
 \usage{
 see_sf(env = rlang::caller_env())
 }
+\arguments{
+\item{env}{the environment to search, by default the one see_sf() is called from}
+}
 \value{
 a character vector
 }
@@ -22,5 +25,5 @@ data(urban_agglomerations)
 see_sf()                 # character string of sf objects, alaska, nz, urban_agglomerations
 }
 \seealso{
-\code{\link[=see_spatial]{see_spatial()}} a more generalized version of see_sf, \code{\link[=get_crs]{get_crs()}} reports the coordinate reference system, it follows see_sf and see_spatial nicely.
+\code{\link[=see_spatial]{see_spatial()}} a more generalized version of see_sf, \code{\link[=see_crs]{see_crs()}} reports the coordinate reference system, it follows see_sf and see_spatial nicely.
 }

@@ -2,21 +2,32 @@
 % Please edit documentation in R/nin.R
 \name{\%nin\%}
 \alias{\%nin\%}
-\title{function for "Not In", the complement of \%in\%, like dplyr::anti_join but for vectors instead of data frame columns}
+\title{Not in, the opposite of \%in\%}
 \usage{
-... \%nin\% NA
+x \%nin\% table
+}
+\arguments{
+\item{x}{vector of values to look for}
+
+\item{table}{vector of values to look in}
 }
 \value{
-a filtered vector
+a logical vector the same length as x: TRUE where the element is not in table, and FALSE where it is. Use it inside \code{[} or dplyr::filter() to keep the elements that are not in table.
 }
 \description{
-function for "Not In", the complement of \%in\%, like dplyr::anti_join but for vectors instead of data frame columns
+Tests which elements of one vector are missing from another. It is the complement of \code{\%in\%}, and works like dplyr::anti_join() but for vectors instead of data frames.
 }
 \examples{
 vowels <- c('A', 'E', 'I', 'O', 'U')
-(consonants <- LETTERS \%nin\% vowels)
+LETTERS \%nin\% vowels                         # TRUE for each consonant
+(consonants <- LETTERS[LETTERS \%nin\% vowels]) # the consonants themselves
 
-warpbreaks # has tension values of L, M, and H
+# drop rows from a data frame
+# warpbreaks has tension values of L, M, and H
 tension_to_drop <- c('L', 'M')
 warpbreaks |> dplyr::filter(tension \%nin\% tension_to_drop)
+
+# missing values are matched like any other value, as they are with \%in\%
+c(1, NA) \%nin\% c(1, 2)
+c(1, NA) \%nin\% c(1, NA)
 }

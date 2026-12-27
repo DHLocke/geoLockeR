@@ -2,39 +2,41 @@
 % Please edit documentation in R/inla_table_fe.R
 \name{inla_table_fe}
 \alias{inla_table_fe}
-\title{Plot fixed effects from model fit with INLA::inla}
+\title{Table of fixed effects from model fit with INLA::inla}
 \usage{
-inla_table_fe(inla_model)
+inla_table_fe(inla_model, exponentiate = FALSE)
 }
 \arguments{
 \item{inla_model}{a model fit with INLA::inla()}
+
+\item{exponentiate}{exponentiate the estimates? Use TRUE for odds ratios from models with a logit link, or rate ratios from models with a log link.}
 }
 \value{
 a tibble of fixed effects derived from a model fit with INLA::inla(). Columns include the predictor variable (Predictors), median posterior estimate (median), and 95\% Credible Interval, the Bayesian analog to 95\% Confidence Intervals denoted with "lower" and "upper".
 }
 \description{
-Plot fixed effects from model fit with INLA::inla
+Table of fixed effects from model fit with INLA::inla
 }
 \examples{
+\dontshow{if (requireNamespace('INLA', quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 mtcars <- mtcars |> as.data.frame()         # get data
 m1 <- INLA::inla(mpg ~ 1   , data = mtcars) # fit an intercept-only model
 m2 <- INLA::inla(mpg ~ disp, data = mtcars) # fit another model
 inla_table_fe(m1)
 inla_table_fe(m2)
 
-# great when used in conjunction with `get_inla()`
+# odds ratios from a logistic regression
+m3 <- INLA::inla(am ~ mpg, data = mtcars, family = 'binomial', Ntrials = 1)
+inla_table_fe(m3, exponentiate = TRUE)
+
+# great when used in conjunction with `see_inla()`
 # extract fixed effects from INLA models in memory
-LockeR::get_inla() |> mget() |> purrr::map(inla_table_fe)
+LockeR::see_inla() |> mget() |> purrr::map(inla_table_fe)
 
 # bind together for custom graphing or export
-get_inla() |> mget() |> purrr::map_dfr(inla_table_fe, .id = 'model')
-
-# graph multiple models' fixed effects
-get_inla() |> mget() |> purrr::map(inla_table_fe)
-get_inla() |> mget() |> purrr::map_dfr(inla_table_fe, .id = 'model')
+see_inla() |> mget() |> purrr::map_dfr(inla_table_fe, .id = 'model')
+\dontshow{\}) # examplesIf}
 }
 \seealso{
-\code{\link[=get_inla]{get_inla()}} for identifying INLA model objects in memory and \code{\link[=inla_plot_fe]{inla_plot_fe()}} ggplot graphs of fixed effects from INLA objects
-
-\code{inla_plot_fe}
+\code{\link[=see_inla]{see_inla()}} for identifying INLA model objects in memory and \code{\link[=inla_plot_fe]{inla_plot_fe()}} ggplot graphs of fixed effects from INLA objects
 }

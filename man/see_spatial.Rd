@@ -2,15 +2,18 @@
 % Please edit documentation in R/see_spatial.R
 \name{see_spatial}
 \alias{see_spatial}
-\title{get spatial (sf, sp, RasterLayer) objects in memory as character vector, like see_sf but includes sp and RasaterLayer types, too}
+\title{get spatial (sf, sp, raster, terra, stars) objects in memory as character vector}
 \usage{
 see_spatial(env = rlang::caller_env())
+}
+\arguments{
+\item{env}{the environment to search, by default the one see_spatial() is called from}
 }
 \value{
 a character vector
 }
 \description{
-get spatial (sf, sp, RasterLayer) objects in memory as character vector, like see_sf but includes sp and RasaterLayer types, too
+Like see_sf() but includes sp (points, lines, polygons, pixels, and grids), raster (layers, stacks, and bricks), terra (SpatRaster and SpatVector), and stars types, too.
 }
 \examples{
 # These examples only work when copy/pasted into the console since they refer to your environment
@@ -19,9 +22,12 @@ library(spData)          # load a few datasets from the spData package
 data(alaska)                                                                     # sf data
 data(house)                                                                      # sp data
 (elev <- system.file("raster/elev.tif", package = "spData") |> raster::raster()) # RasterLayer data
-see_spatial()            # returns alaska, house, elev
+elev_stack <- raster::stack(elev, elev)                                          # RasterStack data
+elev_terra <- system.file("raster/elev.tif", package = "spData") |> terra::rast()       # SpatRaster data, from terra
+elev_stars <- system.file("raster/elev.tif", package = "spData") |> stars::read_stars() # stars data
+see_spatial()            # returns alaska, elev, elev_stack, elev_stars, elev_terra, house
 see_sf()                 # character string of sf objects, only alaska here
 }
 \seealso{
-\code{\link[=see_sf]{see_sf()}} is like see_spatial but only returns sf objects, \code{\link[=get_crs]{get_crs()}} reports the coordinate reference system, it follows see_sf and see_spatial nicely
+\code{\link[=see_sf]{see_sf()}} is like see_spatial but only returns sf objects, \code{\link[=see_crs]{see_crs()}} reports the coordinate reference system, it follows see_sf and see_spatial nicely
 }

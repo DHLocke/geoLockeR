@@ -4,27 +4,38 @@
 \alias{set_up_dirs}
 \title{set up directories}
 \usage{
-set_up_dirs(proj_root, folders)
+set_up_dirs(
+  proj_root,
+  folders = c("figures", "scripts", "input_data", "output_tables", "zipped_inputs",
+    "saved_sessions")
+)
 }
 \arguments{
-\item{proj_root}{the project's root folder, this is where the new folders will be created.}
+\item{proj_root}{the project's root folder, this is where the new folders will be created. It must already exist.}
 
-\item{folders}{a vector of strings contianing the names of the new folders to make}
+\item{folders}{a vector of strings containing the names of the folders to make. By default figures, scripts, input_data, output_tables, zipped_inputs, and saved_sessions.}
+}
+\value{
+nothing, called to create folders. Messages report which folders already existed and which were created.
 }
 \description{
-This creates commonly-used directories quickly, instead of manually making each folder, one at a time. If a directory with that name already exists in the chosen location, a new one is NOT created.
+This creates commonly-used directories quickly, instead of manually making each folder, one at a time. It first checks which folders already exist and tells you about them. Those are left alone, along with everything in them, and only the missing folders are made.
 }
 \examples{
-(proj_root <- file.path(getwd()))
-(folders <-
-  c(
-    'figures'
-  , 'scripts'
-  , 'input_data'
-  , 'output_tables'
-  , 'zipped_inputs'
-  , 'saved_sessions'
-  ))
+# a temporary folder for this example, use your project's folder instead
+proj_root <- file.path(tempdir(), 'my_project')
+dir.create(proj_root)
 
-  set_up_dirs(proj_root, folders)
+# make the default folders
+set_up_dirs(proj_root)
+list.files(proj_root)
+
+# safe to run again, existing folders are reported and left alone
+set_up_dirs(proj_root)
+
+# or choose your own, here figures already exists and maps is new
+set_up_dirs(proj_root, folders = c('figures', 'maps'))
+}
+\seealso{
+\code{\link[=save_fig]{save_fig()}} for saving graphs to the figures folder
 }

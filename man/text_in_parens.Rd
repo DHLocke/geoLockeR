@@ -7,13 +7,13 @@
 text_in_parens(string_w_parens)
 }
 \arguments{
-\item{string_w_parens}{string containing parentheses with text to be exracted}
+\item{string_w_parens}{character vector of strings containing parentheses with text to be extracted}
 }
 \value{
-the text between two parentheses
+a character vector the same length as string_w_parens, with NA where there are no parentheses
 }
 \description{
-this finds and extracts the string between "(" and ")".
+This finds and extracts the text between "(" and ")". When there is more than one set of parentheses only the text in the first set is returned. Parentheses inside the first set are kept, up to one level deep.
 }
 \examples{
 # extract text from within parentheses
@@ -21,4 +21,9 @@ this finds and extracts the string between "(" and ")".
 # https://community.rstudio.com/t/extract-text-between-brakets/43448/6
 (letters_df <- data.frame(LETTERS, with_parens = paste0('(', LETTERS, ')')))
 letters_df |> dplyr::mutate(full_circle = text_in_parens(with_parens))
+
+text_in_parens('Baltimore (MD)')
+text_in_parens('no parentheses here')       # NA
+text_in_parens('first (a) and second (b)')  # only the first, a
+text_in_parens('nested (a (b) c)')          # a (b) c
 }
