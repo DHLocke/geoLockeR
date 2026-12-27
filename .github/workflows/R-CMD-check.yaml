@@ -31,6 +31,9 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      # INLA is not on CRAN and its server often blocks automated downloads, so it is
+      # not installed here. Tests and examples that fit INLA models are skipped.
+      _R_CHECK_FORCE_SUGGESTS_: false
 
     steps:
       - uses: actions/checkout@v6
@@ -41,12 +44,10 @@ jobs:
         with:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
-          # INLA is not on CRAN
-          extra-repositories: https://inla.r-inla-download.org/R/stable
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: any::rcmdcheck, INLA=?ignore
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2
