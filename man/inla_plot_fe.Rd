@@ -31,7 +31,7 @@ inla_plot_fe(m3, exponentiate = TRUE)
 
 # great when used in conjunction with [see_inla()]
 # extract fixed effects from INLA models in memory
-LockeR::see_inla() |> mget() |> purrr::map(inla_plot_fe)
+geoLockeR::see_inla() |> mget() |> purrr::map(inla_plot_fe)
 
 # bind together for custom graphing or export
 see_inla() |> mget() |> purrr::map_dfr(inla_table_fe, .id = 'model')

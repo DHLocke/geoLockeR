@@ -1,4 +1,4 @@
 library(testthat)
-library(LockeR)
+library(geoLockeR)
 
-test_check("LockeR")
+test_check("geoLockeR")

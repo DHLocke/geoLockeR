@@ -1,11 +1,12 @@
-Package: LockeR
+Package: geoLockeR
 Title: collection of R functions Dexter Locke uses all of the time
 Version: 0.0.0.9000
 Authors@R: 
     person("Dexter", "Locke", , "dexter.locke@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-2704-9720"))
-Description: Its where I keep my valuables, in a LockeR. Utilities commonly used by the author are grouped by theme. 
+Description: Its where I keep my valuables, in a geoLockeR. Utilities commonly used by the author are grouped by theme. 
 License: MIT + file LICENSE
+Additional_repositories: https://inla.r-inla-download.org/R/stable
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
@@ -36,5 +37,5 @@ Imports:
     parallel,
     rlang,
     cli
-URL: https://github.com/DHLocke/LockeR
-BugReports: https://github.com/DHLocke/LockeR/issues
+URL: https://github.com/DHLocke/geoLockeR
+BugReports: https://github.com/DHLocke/geoLockeR/issues
