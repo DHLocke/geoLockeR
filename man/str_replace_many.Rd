@@ -2,19 +2,35 @@
 % Please edit documentation in R/str_replace_many.R
 \name{str_replace_many}
 \alias{str_replace_many}
-\title{str_replace_many, like str_replace_all but accepts many from and to replacements at once
-thanks Josiah Parry @josiahparry
-originally posted here https://gist.github.com/JosiahParry/7d953f4af6848e7012566f7abfc63473}
+\title{replace many patterns in a string at once}
 \usage{
 str_replace_many(string, ...)
 }
 \arguments{
 \item{string}{the vector or data frame column to apply find/replacements upon}
+
+\item{...}{replacements, each written as "pattern" = "replacement". Every one needs a name, and every replacement must be a single string.}
+}
+\value{
+a character vector the same length as string, with all replacements made. With no replacements, string is returned unchanged.
 }
 \description{
-This function does what stringr::str_replace_all does, but allows for multiple replacements at oncer
+This function does what stringr::str_replace_all() does, but accepts many from and to replacements at once, each written as an argument.
+}
+\details{
+Patterns are regular expressions, so special characters such as . and ( need escaping, as in "\\\\.". Replacements are made in the order given, so a later pattern also applies to the result of an earlier one.
+
+Thanks Josiah Parry @josiahparry
+originally posted here https://gist.github.com/JosiahParry/7d953f4af6848e7012566f7abfc63473
 }
 \examples{
 str_replace_many("del hello wor!d", "del " = "", "!" = "l")
 
+# clean a data frame column
+data.frame(street = c('Main St.', 'Park Ave.')) |>
+  dplyr::mutate(street = str_replace_many(street, "St\\\\." = "Street", "Ave\\\\." = "Avenue"))
+
+# splice in replacements that are stored in a list or named vector
+fixes <- c("colour" = "color", "grey" = "gray")
+str_replace_many("colour me grey", !!!fixes)
 }

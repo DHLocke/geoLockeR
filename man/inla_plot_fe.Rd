@@ -4,10 +4,12 @@
 \alias{inla_plot_fe}
 \title{Plot fixed effects from model fit with INLA::inla}
 \usage{
-inla_plot_fe(inla_model)
+inla_plot_fe(inla_model, exponentiate = FALSE)
 }
 \arguments{
 \item{inla_model}{a model fit with INLA::inla()}
+
+\item{exponentiate}{exponentiate the estimates? Use TRUE for odds ratios from models with a logit link, or rate ratios from models with a log link. The reference line moves from 0 to 1, and the axis uses a log scale.}
 }
 \value{
 a ggplot graph of fixed effects derived from a model fit with INLA::inla(). Dots are medians, error bars are 95\% Credible Interval, the Bayesian analog to 95\% Confidence Intervals.
@@ -16,28 +18,34 @@ a ggplot graph of fixed effects derived from a model fit with INLA::inla(). Dots
 Plot fixed effects from model fit with INLA::inla
 }
 \examples{
+\dontshow{if (requireNamespace('INLA', quietly = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 mtcars <- mtcars |> as.data.frame()         # get data
 m1 <- INLA::inla(mpg ~ 1   , data = mtcars) # fit an intercept-only model
 m2 <- INLA::inla(mpg ~ disp, data = mtcars) # fit another model
 inla_plot_fe(m1)                            # fixed effects, m1
 inla_plot_fe(m2)                            # fixed effects, m2
 
-# great when used in conjunction with [get_inla()]
+# odds ratios from a logistic regression
+m3 <- INLA::inla(am ~ mpg, data = mtcars, family = 'binomial', Ntrials = 1)
+inla_plot_fe(m3, exponentiate = TRUE)
+
+# great when used in conjunction with [see_inla()]
 # extract fixed effects from INLA models in memory
-LockeR::get_inla() |> mget() |> purrr::map(inla_plot_fe)
+geoLockeR::see_inla() |> mget() |> purrr::map(inla_plot_fe)
 
 # bind together for custom graphing or export
-get_inla() |> mget() |> purrr::map_dfr(inla_table_fe, .id = 'model')
-get_inla() |> mget() |> purrr::map_dfr(inla_table_fe, .id = 'model') |>
-  ggplot2::ggplot(ggplot2::aes(median, Predictors, color = model)
-  , position = ggplot2::position_dodge(width = .5)) +
-  ggplot2::geom_point() +
-  ggplot2::geom_errorbarh(ggplot2::aes(xmin = lower, xmax = upper, height = .5)) +
+see_inla() |> mget() |> purrr::map_dfr(inla_table_fe, .id = 'model')
+see_inla() |> mget() |> purrr::map_dfr(inla_table_fe, .id = 'model') |>
+  ggplot2::ggplot(ggplot2::aes(median, Predictors, color = model)) +
+  ggplot2::geom_point(position = ggplot2::position_dodge(width = .5)) +
+  ggplot2::geom_errorbar(ggplot2::aes(xmin = lower, xmax = upper), width = .5
+  , orientation = 'y', position = ggplot2::position_dodge(width = .5)) +
   NULL
 
 # graph multiple models' fixed effects
-get_inla() |> mget() |> purrr::map(inla_plot_fe)
+see_inla() |> mget() |> purrr::map(inla_plot_fe)
+\dontshow{\}) # examplesIf}
 }
 \seealso{
-\code{\link[=get_inla]{get_inla()}} for identifying INLA model objects in memory and \code{\link[=inla_table_fe]{inla_table_fe()}} for extracting tables of fixed effects from INLA objects
+\code{\link[=see_inla]{see_inla()}} for identifying INLA model objects in memory and \code{\link[=inla_table_fe]{inla_table_fe()}} for extracting tables of fixed effects from INLA objects
 }

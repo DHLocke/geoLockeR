@@ -1,10 +1,14 @@
-#' get spatial (sf, sp, RasterLayer) objects in memory as character vector, like see_sf but includes sp and RasaterLayer types, too
+#' get spatial (sf, sp, raster, terra, stars) objects in memory as character vector
+#'
+#' @description
+#' Like see_sf() but includes sp (points, lines, polygons, pixels, and grids), raster (layers, stacks, and bricks), terra (SpatRaster and SpatVector), and stars types, too.
 #'
 #' @import sf
+#' @param env the environment to search, by default the one see_spatial() is called from
 #' @return a character vector
 #' @export
 #'
-#' @seealso [see_sf()] is like see_spatial but only returns sf objects, [get_crs()] reports the coordinate reference system, it follows see_sf and see_spatial nicely
+#' @seealso [see_sf()] is like see_spatial but only returns sf objects, [see_crs()] reports the coordinate reference system, it follows see_sf and see_spatial nicely
 #'
 #' @examples
 #' # These examples only work when copy/pasted into the console since they refer to your environment
@@ -13,20 +17,17 @@
 #' data(alaska)                                                                     # sf data
 #' data(house)                                                                      # sp data
 #' (elev <- system.file("raster/elev.tif", package = "spData") |> raster::raster()) # RasterLayer data
-#' see_spatial()            # returns alaska, house, elev
+#' elev_stack <- raster::stack(elev, elev)                                          # RasterStack data
+#' elev_terra <- system.file("raster/elev.tif", package = "spData") |> terra::rast()       # SpatRaster data, from terra
+#' elev_stars <- system.file("raster/elev.tif", package = "spData") |> stars::read_stars() # stars data
+#' see_spatial()            # returns alaska, elev, elev_stack, elev_stars, elev_terra, house
 #' see_sf()                 # character string of sf objects, only alaska here
 see_spatial <- function(env = rlang::caller_env()) {
   all_items <- rlang::env_get_list(env, ls(envir = env))
-  are_sf <- unlist(lapply(all_items, rlang::inherits_any, c('sf', 'SpatialPoints', 'SpatialPointsLines', 'SpatialPolygons', 'RasterLayer')))
+  are_sf <- unlist(lapply(all_items, rlang::inherits_any, c('sf'
+    , 'SpatialPoints', 'SpatialLines', 'SpatialPolygons', 'SpatialGrid' # sp
+    , 'RasterLayer', 'RasterStack', 'RasterBrick' # raster
+    , 'SpatRaster', 'SpatVector' # terra
+    , 'stars', 'stars_proxy')))  # stars
   names(all_items)[are_sf]
 }
-# see_spatial <-
-#   function(){
-#     # what's in memory that are sf - spatial features?
-#     purrr::keep(eapply(.GlobalEnv, class),
-#                 ~ any(stringr::str_detect(., paste(c('sf', 'SpatialPoints', 'SpatialPointsLines', 'SpatialPolygons', 'RasterLayer'), collapse = '|')))) |>
-#       names() |>
-#       as.character()       # my simple features
-#   }
-# ## what are the spatial references of those SF classes?
-# mget(spatial_in_memory) %>% purrr::map(~crs(.x)) %>% unlist()

@@ -1,12 +1,13 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# LockeR <img src="man/figures/logo.png" align="right"/>
+# geoLockeR <img src="man/figures/logo.png" align="right"/>
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/DHLocke/geoLockeR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/DHLocke/geoLockeR/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-LockeR is a safe place to keep miscellaneous functions for reuse.
+geoLockeR is a safe place to keep miscellaneous functions for reuse.
 
 The purpose of this package is to bundle potentially useful homemade
 functions currently scattered across the author’s local hard drive in
@@ -16,12 +17,12 @@ is a work in progress, feedback is welcomed and encouraged!
 
 ## Installation
 
-You can install the development version of LockeR from
+You can install the development version of geoLockeR from
 [GitHub](https://github.com/) with:
 
 ``` r
 # install.packages("devtools")
-devtools::install_github("DHLocke/LockeR")
+devtools::install_github("DHLocke/geoLockeR")
 ```
 
 ## Dependencies
@@ -38,10 +39,13 @@ This package relies heavily on:
 - The
   [`parallel`](https://stat.ethz.ch/R-manual/R-devel/library/parallel/doc/parallel.pdf)
   is used for the
-  [st_parallel()](https://github.com/DHLocke/LockeR/blob/main/R/st_parrallel.R)
+  [st_parallel()](https://github.com/DHLocke/geoLockeR/blob/main/R/st_parallel.R)
   function which takes any [`sf`](https://github.com/r-spatial/sf)
   function and parallelizes them, to process large jobs faster over
   multiple cores.
+- Some packages are only needed for certain functions: `INLA` for the
+  INLA functions, and `performance`, `ggeffects`, and `insight` for
+  [select_and_plot_mod()](https://github.com/DHLocke/geoLockeR/blob/main/R/select_and_plot_mod.R).
 
 ## Families of functions
 
@@ -49,79 +53,115 @@ right now there are five main groups of interrelated functions, in no
 particular order
 
 1.  **Spatial Support:** functions including
-    [see_sf()](https://github.com/DHLocke/LockeR/blob/main/R/see_sf.R)
+    [see_sf()](https://github.com/DHLocke/geoLockeR/blob/main/R/see_sf.R)
     and
-    [see_spatial()](https://github.com/DHLocke/LockeR/blob/main/R/see_spatial.R)
-    identify sf, and sf, sp, and/or RasterLayer objects in memory,
-    respectively. The
-    [st_parallel()](https://github.com/DHLocke/LockeR/blob/main/R/st_parallel.R)
-    parallizes any st\_\* function in the sf package to take advantage
-    of mutli-core processing for large jobs. This is especially useful
+    [see_spatial()](https://github.com/DHLocke/geoLockeR/blob/main/R/see_spatial.R)
+    identify sf, and sf, sp, raster, terra, and/or stars objects in
+    memory, respectively.
+    [see_crs()](https://github.com/DHLocke/geoLockeR/blob/main/R/see_crs.R)
+    reports the coordinate reference system (CRS) of each one. The
+    [st_parallel()](https://github.com/DHLocke/geoLockeR/blob/main/R/st_parallel.R)
+    parallelizes any st\_\* function in the sf package to take advantage
+    of multi-core processing for large jobs. This is especially useful
     for overlay operations like st_intersection.
-
-    - TODO expand to other object types
-
-    - TODO fix get_crs to actually work!
+    [match_crs()](https://github.com/DHLocke/geoLockeR/blob/main/R/match_crs.R)
+    puts several layers in the same CRS, like st_transform() with
+    st_crs() for many layers at once. Pipe in see_sf() to match every
+    layer in memory: `see_sf() |> match_crs(to = tracts)`.
 
 2.  **INLA Support:** functions including
-    [get_inla()](https://github.com/DHLocke/LockeR/blob/main/R/get_inla.R),
-    [inla_plot_fe()](https://github.com/DHLocke/LockeR/blob/main/R/inla_plot_fe.R),
+    [see_inla()](https://github.com/DHLocke/geoLockeR/blob/main/R/see_inla.R),
+    [inla_plot_fe()](https://github.com/DHLocke/geoLockeR/blob/main/R/inla_plot_fe.R),
     and
-    [inla_table_fe()](https://github.com/DHLocke/LockeR/blob/main/R/inla_table_fe.R)
+    [inla_table_fe()](https://github.com/DHLocke/geoLockeR/blob/main/R/inla_table_fe.R)
     for accessing and prying information out of objects created by the
     [`INLA`](https://www.r-inla.org/) package. INLA (Integrated Nested
-    Laplace Approximation) is an method for approximate Bayesian
+    Laplace Approximation) is a method for approximate Bayesian
     inference. It uses calculus instead of Markov Chain Monte Carlo
     methods. The resultant model objects are densely-packed list
     objects, and these functions make handling and extracting summaries
-    more user-friendly.
+    more user-friendly. see_inla() lists the fitted models in memory.
+    inla_plot_fe() and inla_table_fe() show fixed effects, or odds and
+    rate ratios with `exponentiate = TRUE`.
+    [inla_table_hyper()](https://github.com/DHLocke/geoLockeR/blob/main/R/inla_table_hyper.R)
+    makes a table of hyperparameters, with precisions converted to
+    standard deviations, and
+    [inla_compare()](https://github.com/DHLocke/geoLockeR/blob/main/R/inla_compare.R)
+    ranks models by WAIC, DIC, or marginal likelihood.
 
 3.  **Temperature Conversions:** functions including
-    [to_cel()](https://github.com/DHLocke/LockeR/blob/main/R/to_cel.R),
-    [to_farh()](https://github.com/DHLocke/LockeR/blob/main/R/to_farh.R),
+    [fahr_to_cel()](https://github.com/DHLocke/geoLockeR/blob/main/R/fahr_to_cel.R),
+    [cel_to_fahr()](https://github.com/DHLocke/geoLockeR/blob/main/R/cel_to_fahr.R),
     which convert from degrees Fahrenheit to degrees Celsius, and
     degrees Celsius to degrees Fahrenheit, respectively.
 
 4.  **Regular Expressions (regex) in Action**
 
-    - [phone_it_in](https://github.com/DHLocke/LockeR/blob/main/R/phone_it_in.R)
+    - [phone_it_in](https://github.com/DHLocke/geoLockeR/blob/main/R/phone_it_in.R)
       which standardizes 7 and 10 digit phone numbers with regular
       expressions, pulled from a
       [stackoverflow](https://stackoverflow.com/questions/34616466/formatting-phone-numbers-in-r)
       answer by
       [Benjamin](https://stackoverflow.com/users/1017276/benjamin).
 
-    - [text_in_parens](https://github.com/DHLocke/LockeR/blob/main/R/text_it_parens.R)
+    - [text_in_parens](https://github.com/DHLocke/geoLockeR/blob/main/R/text_in_parens.R)
       which extracts text from within parentheses, which is surprisingly
       difficult! Taken from [this
       post](https://community.rstudio.com/t/extract-text-between-brakets/43448/6).
 
-    - [str_replace_many](https://github.com/DHLocke/LockeR/blob/main/R/str_replace_many.R)
+    - [str_replace_many](https://github.com/DHLocke/geoLockeR/blob/main/R/str_replace_many.R)
       like
-      [stringr::str_replace_all]('https://stringr.tidyverse.org/reference/str_replace.html')
+      [stringr::str_replace_all](https://stringr.tidyverse.org/reference/str_replace.html)
       but accepts many from and to replacements at once, copied from
       [@JosiahParry](https://gist.github.com/JosiahParry) ’s
       [Gist](https://gist.github.com/JosiahParry/7d953f4af6848e7012566f7abfc63473).
 
+    - [pad_geoid](https://github.com/DHLocke/geoLockeR/blob/main/R/pad_geoid.R)
+      which restores the leading zeros that US Census GEOIDs lose when
+      they are read as numbers, and flags the ones it can’t repair.
+
 5.  **Potpourri (strange since the package is *already* a bag of
     miscellany):**
 
-    - [set_up_dirs()](https://github.com/DHLocke/LockeR/blob/main/R/set_up_dirs.R)
+    - [set_up_dirs()](https://github.com/DHLocke/geoLockeR/blob/main/R/set_up_dirs.R)
       makes commonly-used folders to expedite project set up, and create
-      standardization across projects. This makes it easier to re-use
-      snippets of code from other projects to save out tables and
+      standardization across projects. It reports the folders that
+      already exist and leaves them alone. This makes it easier to
+      re-use snippets of code from other projects to save out tables and
       figures.
 
-    - [logit()](https://github.com/DHLocke/LockeR/blob/main/R/to_cel.R)
+    - [save_fig()](https://github.com/DHLocke/geoLockeR/blob/main/R/save_fig.R)
+      saves a ggplot to a folder, such as the figures folder made by
+      set_up_dirs(), with a standard size and today’s date in the file
+      name.
+
+    - [select_and_plot_mod()](https://github.com/DHLocke/geoLockeR/blob/main/R/select_and_plot_mod.R)
+      picks the best of two or more models, prints its summary, and
+      plots its predictions for the terms you choose, or for its first
+      two predictors.
+
+    - [logit()](https://github.com/DHLocke/geoLockeR/blob/main/R/logit.R)
       and
-      [inv_logit()](https://github.com/DHLocke/LockeR/blob/main/R/to_cel.R)
+      [inv_logit()](https://github.com/DHLocke/geoLockeR/blob/main/R/inv_logit.R)
       which takes logit and the inverse logit of proportions, copied
       from the boot package.
 
-    - [nin](https://github.com/DHLocke/LockeR/blob/main/R/nin.R) which
-      is a ‘not in’ opperator, the complement to %in%, and like
+    - [%nin%](https://github.com/DHLocke/geoLockeR/blob/main/R/nin.R) which
+      is a ‘not in’ operator, the complement to %in%, and like
       dplyr::anti_join but for vectors instead of data frame columns.
       This is affectionately also known as the [Trent
-      Rezonr](https://en.wikipedia.org/wiki/Trent_Reznor) function, in
+      Reznor](https://en.wikipedia.org/wiki/Trent_Reznor) function, in
       honor of the front man of the industrial rock band Nine Inch
       Nails, often abbreviated as “NIИ”.
+
+## Renamed functions
+
+These functions have new names. The old names still work, but give a
+warning.
+
+| Old name     | New name        |
+|--------------|-----------------|
+| `get_inla()` | `see_inla()`    |
+| `get_crs()`  | `see_crs()`     |
+| `to_cel()`   | `fahr_to_cel()` |
+| `to_fahr()`  | `cel_to_fahr()` |

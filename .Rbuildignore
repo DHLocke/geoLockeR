@@ -1,4 +1,7 @@
-^LockeR\.Rproj$
+^geoLockeR\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
 ^README\.Rmd$
+^\.github$
+^CL[A-Z]*\.md$
+^PLAN\.md$

@@ -7,15 +7,15 @@
 phone_it_in(phone, invalid = NA)
 }
 \arguments{
-\item{phone}{string containing phone numbers to be standardized}
+\item{phone}{character vector of phone numbers to be standardized}
 
-\item{invalid}{identifies candidates that are possibly not phone numbers at all}
+\item{invalid}{the value given to anything that does not look like a phone number, NA by default}
 }
 \value{
-phone numbers in a ###-#### or ###-###-#### format
+a character vector the same length as phone, with phone numbers in a ###-#### or ###-###-#### format
 }
 \description{
-Standardize 7 and 10 digit numbers to have consistent formatting without parentheses, with dashes between the 3rd and 4th digits and between the 6th and 7th digits when an area code is provided. Numbers not 7 or 10 digits in length are assigned NA by default, but can be assigned a chosen value with the "invalid" argument.
+Standardize 7 and 10 digit numbers to have consistent formatting without parentheses, with dashes between the 3rd and 4th digits and between the 6th and 7th digits when an area code is provided. Punctuation and spaces are ignored. Anything that does not then have exactly 7 or 10 digits, including numbers that start with the country code 1, is assigned NA by default, but can be assigned a chosen value with the "invalid" argument.
 }
 \examples{
 # clean up US phone numbers
@@ -24,4 +24,11 @@ Standardize 7 and 10 digit numbers to have consistent formatting without parenth
 phone <- c("(123)-456-7890", "1234567890", "456890", "456-7890")
 phone_it_in(phone)
 phone_it_in(phone, invalid = 'Not a phone number')
+
+# other common ways to write the same number
+phone_it_in(c("(123) 456-7890", "123.456.7890", " 123 456 7890 "))
+
+# clean a column in a data frame
+data.frame(contact = c('a', 'b'), phone = c("(123) 456-7890", "n/a")) |>
+  dplyr::mutate(phone_clean = phone_it_in(phone))
 }
