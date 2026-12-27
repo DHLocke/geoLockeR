@@ -52,12 +52,13 @@
 #'
 #' # now WITH parallelization, but first how many cores are available?
 #' parallel::detectCores()  # n_cores needs to be less than this number
+#' n_cores <- if (.Platform$OS.type == 'windows') 1 else 2 # Windows can only use 1
 #' start.time <- Sys.time()
 #' intersect_parallel <-
 #'   us_points |>
 #'   st_parallel(
 #'       sf_func = st_intersection
-#'     , n_cores = 2
+#'     , n_cores = n_cores
 #'     , us_states
 #'   )
 #' end.time <- Sys.time()
@@ -65,7 +66,7 @@
 #'
 #' # distances come back as a matrix, one row per point
 #' us_points[1:10, ] |>
-#'   st_parallel(st_distance, n_cores = 2, us_states[1:3, ])
+#'   st_parallel(st_distance, n_cores = n_cores, us_states[1:3, ])
 st_parallel <- function(sf_df, sf_func, n_cores, ...){
 
   # Create a vector to split the data set up by, in contiguous pieces so that row order is kept.
