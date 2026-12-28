@@ -1,0 +1,63 @@
+url: https://dhlocke.github.io/geoLockeR/
+
+template:
+  bootstrap: 5
+  bslib:
+    # viridis colors from the logo, with a darker teal so links are easy to read
+    primary: "#440154"
+    link-color: "#17706c"
+    border-radius: 0.4rem
+
+navbar:
+  bg: primary
+  type: dark
+
+reference:
+- title: Spatial support
+  desc: Find spatial layers in memory, check and match their CRS, and speed up sf functions.
+  contents:
+  - see_sf
+  - see_spatial
+  - see_crs
+  - match_crs
+  - st_parallel
+
+- title: INLA support
+  desc: >
+    Find, summarize, graph, and compare models fit with the INLA package. The examples
+    show code without results, because INLA is not installed where this site is built.
+  contents:
+  - see_inla
+  - inla_plot_fe
+  - inla_table_fe
+  - inla_table_hyper
+  - inla_compare
+
+- title: Temperature conversions
+  desc: Convert between degrees Fahrenheit and degrees Celsius.
+  contents:
+  - fahr_to_cel
+  - cel_to_fahr
+
+- title: Regular expressions (regex) in action
+  desc: Clean up phone numbers, Census GEOIDs, and other text.
+  contents:
+  - phone_it_in
+  - text_in_parens
+  - str_replace_many
+  - pad_geoid
+
+- title: Potpourri
+  desc: Set up projects, save figures, choose models, and other odds and ends.
+  contents:
+  - set_up_dirs
+  - save_fig
+  - select_and_plot_mod
+  - logit
+  - inv_logit
+  - "%nin%"
+
+- title: Renamed functions
+  desc: The old names still work, but give a warning.
+  contents:
+  - geoLockeR-deprecated

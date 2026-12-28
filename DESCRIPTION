@@ -37,5 +37,6 @@ Imports:
     parallel,
     rlang,
     cli
-URL: https://github.com/DHLocke/geoLockeR
+URL: https://dhlocke.github.io/geoLockeR/,
+    https://github.com/DHLocke/geoLockeR
 BugReports: https://github.com/DHLocke/geoLockeR/issues

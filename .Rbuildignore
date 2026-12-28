@@ -5,3 +5,6 @@
 ^\.github$
 ^CL[A-Z]*\.md$
 ^PLAN\.md$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
