@@ -2,7 +2,7 @@
 
 ## Authors
 
-- **Dexter Locke**. Author, maintainer.
+- **Dexter Locke**. Author, maintainer, copyright holder.
   [](https://orcid.org/0000-0003-2704-9720)
 
 ## Citation
