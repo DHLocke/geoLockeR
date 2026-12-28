@@ -1,5 +1,5 @@
 Package: geoLockeR
-Title: collection of R functions Dexter Locke uses all of the time
+Title: Utilities for Spatial and other Analysis Workflows
 Version: 0.0.0.9000
 Authors@R: 
     person("Dexter", "Locke", , "dexter.locke@gmail.com", role = c("aut", "cre"),
