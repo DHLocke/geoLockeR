@@ -2,7 +2,7 @@ Package: geoLockeR
 Title: Utilities for Spatial and Other Analysis Workflows
 Version: 0.0.0.9000
 Authors@R: 
-    person("Dexter", "Locke", , "dexter.locke@gmail.com", role = c("aut", "cre"),
+    person("Dexter", "Locke", , "dexter.locke@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0003-2704-9720"))
 Description: Its where I keep my valuables, in a geoLockeR. Utilities commonly used by the author are grouped by theme. 
 License: MIT + file LICENSE
