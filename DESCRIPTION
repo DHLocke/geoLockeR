@@ -1,5 +1,5 @@
 Package: geoLockeR
-Title: Utilities for Spatial and other Analysis Workflows
+Title: Utilities for Spatial and Other Analysis Workflows
 Version: 0.0.0.9000
 Authors@R: 
     person("Dexter", "Locke", , "dexter.locke@gmail.com", role = c("aut", "cre"),
