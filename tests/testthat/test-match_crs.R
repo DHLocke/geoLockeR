@@ -37,6 +37,8 @@ test_that("to can be a code, a CRS, or a custom projection", {
 })
 
 test_that("to can be a raster", {
+  skip_if_not_installed("raster")
+
   tif <- system.file("raster/elev.tif", package = "spData")
   expected <- sf::st_transform(utm, 4326)
   expect_equal(suppressMessages(match_crs(utm, to = raster::raster(tif)))$utm, expected, ignore_attr = TRUE)
@@ -80,6 +82,8 @@ test_that("the names from see_sf() can be piped in, without the to layer", {
 })
 
 test_that("see_spatial() can be piped in, skipping what is not sf", {
+  skip_if_not_installed("raster")
+
   tif <- system.file("raster/elev.tif", package = "spData")
   trees <- utm
   elev  <- raster::raster(tif)

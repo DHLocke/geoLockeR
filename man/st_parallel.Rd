@@ -71,7 +71,7 @@ intersect_parallel <-
     , us_states
   )
 end.time <- Sys.time()
-end.time - start.time # elapsed time, in parallel, usually faster
+end.time - start.time # elapsed time, in parallel, usually faster (about as fast as there are cores)
 
 # distances come back as a matrix, one row per point
 us_points[1:10, ] |>

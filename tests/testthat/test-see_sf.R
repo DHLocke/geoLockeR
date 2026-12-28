@@ -8,6 +8,9 @@ test_that("see_sf() lists only sf objects where it is called", {
 })
 
 test_that("see_spatial() also finds sp and raster objects", {
+  skip_if_not_installed("sp")
+  skip_if_not_installed("raster")
+
   e <- new.env()
   e$pts <- sp::SpatialPoints(cbind(0, 0))
   e$ras <- raster::raster(nrows = 2, ncols = 2)

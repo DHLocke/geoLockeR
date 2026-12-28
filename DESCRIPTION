@@ -16,6 +16,7 @@ Suggests:
     sp,
     withr,
     png,
+    raster,
     stars,
     terra,
     performance,
@@ -27,7 +28,6 @@ Depends:
 Imports:
     sf,
     spData,
-    raster,
     stats,
     purrr,
     stringr,

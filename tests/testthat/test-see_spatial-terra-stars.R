@@ -1,4 +1,5 @@
 test_that("see_spatial() finds terra and stars objects", {
+  skip_if_not_installed("raster")
   skip_if_not_installed("terra")
   skip_if_not_installed("stars")
 

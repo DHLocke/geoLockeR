@@ -14,12 +14,19 @@
 #' # These examples only work when copy/pasted into the console since they refer to your environment
 #' see_spatial()            # nothing
 #' library(spData)          # load a few datasets from the spData package
-#' data(alaska)                                                                     # sf data
-#' data(house)                                                                      # sp data
-#' (elev <- system.file("raster/elev.tif", package = "spData") |> raster::raster()) # RasterLayer data
-#' elev_stack <- raster::stack(elev, elev)                                          # RasterStack data
-#' elev_terra <- system.file("raster/elev.tif", package = "spData") |> terra::rast()       # SpatRaster data, from terra
-#' elev_stars <- system.file("raster/elev.tif", package = "spData") |> stars::read_stars() # stars data
+#' data(alaska)             # sf data
+#' data(house)              # sp data
+#' elev_file <- system.file("raster/elev.tif", package = "spData")
+#' if (requireNamespace("raster", quietly = TRUE)) {
+#'   elev <- raster::raster(elev_file)       # RasterLayer data
+#'   elev_stack <- raster::stack(elev, elev) # RasterStack data
+#' }
+#' if (requireNamespace("terra", quietly = TRUE)) {
+#'   elev_terra <- terra::rast(elev_file)    # SpatRaster data, from terra
+#' }
+#' if (requireNamespace("stars", quietly = TRUE)) {
+#'   elev_stars <- stars::read_stars(elev_file) # stars data
+#' }
 #' see_spatial()            # returns alaska, elev, elev_stack, elev_stars, elev_terra, house
 #' see_sf()                 # character string of sf objects, only alaska here
 see_spatial <- function(env = rlang::caller_env()) {
