@@ -33,6 +33,11 @@ reference:
   - inla_table_hyper
   - inla_compare
 
+- title: Urban FIA and FIA
+  desc: Download Urban FIA and FIA data. More functions are under active development.
+  contents:
+  - matches("fia")
+
 - title: Temperature conversions
   desc: Convert between degrees Fahrenheit and degrees Celsius.
   contents:
@@ -46,11 +51,6 @@ reference:
   - text_in_parens
   - str_replace_many
   - pad_geoid
-
-- title: Forest Inventory and Analysis (FIA)
-  desc: Download data from the US Forest Service's FIA program.
-  contents:
-  - matches("fia")
 
 - title: Potpourri
   desc: Set up projects, save figures, choose models, and other odds and ends.
