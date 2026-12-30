@@ -57,6 +57,14 @@ Clean up phone numbers, Census GEOIDs, and other text.
 - [`pad_geoid()`](https://dhlocke.github.io/geoLockeR/reference/pad_geoid.md)
   : Restore leading zeros in US Census GEOIDs
 
+## Forest Inventory and Analysis (FIA)
+
+Download data from the US Forest Service’s FIA program.
+
+- [`fia_get()`](https://dhlocke.github.io/geoLockeR/reference/fia_get.md)
+  [`ufia_get()`](https://dhlocke.github.io/geoLockeR/reference/fia_get.md)
+  : Download standard and Urban FIA tables
+
 ## Potpourri
 
 Set up projects, save figures, choose models, and other odds and ends.

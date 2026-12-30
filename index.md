@@ -43,7 +43,7 @@ This package relies heavily on:
 
 ## Families of functions
 
-right now there are five main groups of interrelated functions, in no
+right now there are six main groups of interrelated functions, in no
 particular order
 
 1.  **Spatial Support:** functions including
@@ -114,7 +114,19 @@ particular order
       which restores the leading zeros that US Census GEOIDs lose when
       they are read as numbers, and flags the ones it can’t repair.
 
-5.  **Potpourri (strange since the package is *already* a bag of
+5.  **Forest Inventory and Analysis (FIA):**
+    [fia_get()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R)
+    downloads FIA tables from the US Forest Service’s [FIA
+    DataMart](https://research.fs.usda.gov/products/dataandtools/fia-datamart),
+    unzips them into one folder, and keeps a log. It skips files that
+    are already there, so an interrupted download can be picked up
+    again. By default it gets the core tables for the 27 states with
+    Urban FIA plots.
+    [ufia_get()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R)
+    downloads every Urban FIA table from the [Urban
+    DataMart](https://research.fs.usda.gov/products/dataandtools/urban-datamart).
+
+6.  **Potpourri (strange since the package is *already* a bag of
     miscellany):**
 
     - [set_up_dirs()](https://github.com/DHLocke/geoLockeR/blob/main/R/set_up_dirs.R)

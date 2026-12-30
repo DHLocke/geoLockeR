@@ -104,7 +104,7 @@
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>attribute variables are assumed to be spatially constant throughout all geometries</span>
 <span class="r-in"><span><span class="va">end.time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.time</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">end.time</span> <span class="op">-</span> <span class="va">start.time</span> <span class="co"># elapsed time, in serial</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Time difference of 15.61457 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Time difference of 15.74142 secs</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># now WITH parallelization, but first how many cores are available?</span></span></span>
 <span class="r-in"><span><span class="fu">parallel</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/parallel/detectCores.html" class="external-link">detectCores</a></span><span class="op">(</span><span class="op">)</span>  <span class="co"># n_cores needs to be less than this number</span></span></span>
@@ -120,7 +120,7 @@
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">end.time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.time</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">end.time</span> <span class="op">-</span> <span class="va">start.time</span> <span class="co"># elapsed time, in parallel, usually faster (about as fast as there are cores)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Time difference of 8.994176 secs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Time difference of 9.006778 secs</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># distances come back as a matrix, one row per point</span></span></span>
 <span class="r-in"><span><span class="va">us_points</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span>, <span class="op">]</span> <span class="op">|&gt;</span></span></span>
