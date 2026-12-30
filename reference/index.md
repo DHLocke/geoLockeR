@@ -35,6 +35,15 @@ where this site is built.
 - [`inla_compare()`](https://dhlocke.github.io/geoLockeR/reference/inla_compare.md)
   : Compare models fit with INLA::inla in one ranked table
 
+## Urban FIA and FIA
+
+Download Urban FIA and FIA data. More functions are under active
+development.
+
+- [`fia_get()`](https://dhlocke.github.io/geoLockeR/reference/fia_get.md)
+  [`ufia_get()`](https://dhlocke.github.io/geoLockeR/reference/fia_get.md)
+  : Download standard and Urban FIA tables
+
 ## Temperature conversions
 
 Convert between degrees Fahrenheit and degrees Celsius.
@@ -56,14 +65,6 @@ Clean up phone numbers, Census GEOIDs, and other text.
   : replace many patterns in a string at once
 - [`pad_geoid()`](https://dhlocke.github.io/geoLockeR/reference/pad_geoid.md)
   : Restore leading zeros in US Census GEOIDs
-
-## Forest Inventory and Analysis (FIA)
-
-Download data from the US Forest Service’s FIA program.
-
-- [`fia_get()`](https://dhlocke.github.io/geoLockeR/reference/fia_get.md)
-  [`ufia_get()`](https://dhlocke.github.io/geoLockeR/reference/fia_get.md)
-  : Download standard and Urban FIA tables
 
 ## Potpourri
 

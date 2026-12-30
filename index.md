@@ -83,13 +83,47 @@ particular order
     [inla_compare()](https://github.com/DHLocke/geoLockeR/blob/main/R/inla_compare.R)
     ranks models by WAIC, DIC, or marginal likelihood.
 
-3.  **Temperature Conversions:** functions including
+3.  **Urban FIA and FIA:** These functions are designed for working with
+    [Urban Forest Inventory and Analysis (Urban
+    FIA)](https://research.fs.usda.gov/programs/urbanfia) and [Forest
+    Inventory and Analysis
+    (FIA)](https://research.fs.usda.gov/programs/fia) data from the US
+    Forest Service, and for integrating the two. The
+    [`rFIA`](https://github.com/doserjef/rFIA) package ([Stanke et
+    al. 2020](https://research.fs.usda.gov/treesearch/59521)) already
+    works with FIA data. These functions focus on Urban FIA and its
+    comparability with FIA. Names that start with `ufia_` are for Urban
+    FIA, and names that start with `fia_` are for FIA.
+
+    The functions are organized around these steps:
+
+    1.  downloading tables, with
+        [ufia_get()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R)
+        and
+        [fia_get()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R)
+    2.  checking which evaluations exist and when plots were measured
+    3.  choosing evaluations for each state or city
+    4.  getting the plot data
+    5.  getting the conditions (for area) or the trees
+    6.  filtering conditions or trees and summing them to plots
+    7.  estimating totals or ratios, with standard errors
+    8.  linking plots to Census tracts or other polygons
+
+    This is under active development. The download functions are the
+    only ones available so far.
+
+    More information is in the user guides for [Urban
+    FIA](https://research.fs.usda.gov/understory/urban-forest-inventory-and-analysis-database-user-guide)
+    and
+    [FIA](https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi).
+
+4.  **Temperature Conversions:** functions including
     [fahr_to_cel()](https://github.com/DHLocke/geoLockeR/blob/main/R/fahr_to_cel.R),
     [cel_to_fahr()](https://github.com/DHLocke/geoLockeR/blob/main/R/cel_to_fahr.R),
     which convert from degrees Fahrenheit to degrees Celsius, and
     degrees Celsius to degrees Fahrenheit, respectively.
 
-4.  **Regular Expressions (regex) in Action**
+5.  **Regular Expressions (regex) in Action**
 
     - [phone_it_in](https://github.com/DHLocke/geoLockeR/blob/main/R/phone_it_in.R)
       which standardizes 7 and 10 digit phone numbers with regular
@@ -113,18 +147,6 @@ particular order
     - [pad_geoid](https://github.com/DHLocke/geoLockeR/blob/main/R/pad_geoid.R)
       which restores the leading zeros that US Census GEOIDs lose when
       they are read as numbers, and flags the ones it can’t repair.
-
-5.  **Forest Inventory and Analysis (FIA):**
-    [fia_get()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R)
-    downloads FIA tables from the US Forest Service’s [FIA
-    DataMart](https://research.fs.usda.gov/products/dataandtools/fia-datamart),
-    unzips them into one folder, and keeps a log. It skips files that
-    are already there, so an interrupted download can be picked up
-    again. By default it gets the core tables for the 27 states with
-    Urban FIA plots.
-    [ufia_get()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R)
-    downloads every Urban FIA table from the [Urban
-    DataMart](https://research.fs.usda.gov/products/dataandtools/urban-datamart).
 
 6.  **Potpourri (strange since the package is *already* a bag of
     miscellany):**

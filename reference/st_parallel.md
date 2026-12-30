@@ -85,7 +85,7 @@ intersect_serial <-
 #> Warning: attribute variables are assumed to be spatially constant throughout all geometries
 end.time <- Sys.time()
 end.time - start.time # elapsed time, in serial
-#> Time difference of 15.74142 secs
+#> Time difference of 11.73106 secs
 
 # now WITH parallelization, but first how many cores are available?
 parallel::detectCores()  # n_cores needs to be less than this number
@@ -101,7 +101,7 @@ intersect_parallel <-
   )
 end.time <- Sys.time()
 end.time - start.time # elapsed time, in parallel, usually faster (about as fast as there are cores)
-#> Time difference of 9.006778 secs
+#> Time difference of 6.391362 secs
 
 # distances come back as a matrix, one row per point
 us_points[1:10, ] |>

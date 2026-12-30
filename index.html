@@ -87,6 +87,23 @@
 <ol style="list-style-type: decimal">
 <li><p><strong>Spatial Support:</strong> functions including <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/see_sf.R" class="external-link">see_sf()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/see_spatial.R" class="external-link">see_spatial()</a> identify sf, and sf, sp, raster, terra, and/or stars objects in memory, respectively. <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/see_crs.R" class="external-link">see_crs()</a> reports the coordinate reference system (CRS) of each one. The <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/st_parallel.R" class="external-link">st_parallel()</a> parallelizes any st_* function in the sf package to take advantage of multi-core processing for large jobs. This is especially useful for overlay operations like st_intersection. <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/match_crs.R" class="external-link">match_crs()</a> puts several layers in the same CRS, like st_transform() with st_crs() for many layers at once. Pipe in see_sf() to match every layer in memory: <code>see_sf() |&gt; match_crs(to = tracts)</code>.</p></li>
 <li><p><strong>INLA Support:</strong> functions including <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/see_inla.R" class="external-link">see_inla()</a>, <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/inla_plot_fe.R" class="external-link">inla_plot_fe()</a>, and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/inla_table_fe.R" class="external-link">inla_table_fe()</a> for accessing and prying information out of objects created by the <a href="https://www.r-inla.org/" class="external-link"><code>INLA</code></a> package. INLA (Integrated Nested Laplace Approximation) is a method for approximate Bayesian inference. It uses calculus instead of Markov Chain Monte Carlo methods. The resultant model objects are densely-packed list objects, and these functions make handling and extracting summaries more user-friendly. see_inla() lists the fitted models in memory. inla_plot_fe() and inla_table_fe() show fixed effects, or odds and rate ratios with <code>exponentiate = TRUE</code>. <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/inla_table_hyper.R" class="external-link">inla_table_hyper()</a> makes a table of hyperparameters, with precisions converted to standard deviations, and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/inla_compare.R" class="external-link">inla_compare()</a> ranks models by WAIC, DIC, or marginal likelihood.</p></li>
+<li>
+<p><strong>Urban FIA and FIA:</strong> These functions are designed for working with <a href="https://research.fs.usda.gov/programs/urbanfia" class="external-link">Urban Forest Inventory and Analysis (Urban FIA)</a> and <a href="https://research.fs.usda.gov/programs/fia" class="external-link">Forest Inventory and Analysis (FIA)</a> data from the US Forest Service, and for integrating the two. The <a href="https://github.com/doserjef/rFIA" class="external-link"><code>rFIA</code></a> package (<a href="https://research.fs.usda.gov/treesearch/59521" class="external-link">Stanke et al. 2020</a>) already works with FIA data. These functions focus on Urban FIA and its comparability with FIA. Names that start with <code>ufia_</code> are for Urban FIA, and names that start with <code>fia_</code> are for FIA.</p>
+<p>The functions are organized around these steps:</p>
+<ol style="list-style-type: decimal">
+<li>downloading tables, with <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R" class="external-link">ufia_get()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R" class="external-link">fia_get()</a>
+</li>
+<li>checking which evaluations exist and when plots were measured</li>
+<li>choosing evaluations for each state or city</li>
+<li>getting the plot data</li>
+<li>getting the conditions (for area) or the trees</li>
+<li>filtering conditions or trees and summing them to plots</li>
+<li>estimating totals or ratios, with standard errors</li>
+<li>linking plots to Census tracts or other polygons</li>
+</ol>
+<p>This is under active development. The download functions are the only ones available so far.</p>
+<p>More information is in the user guides for <a href="https://research.fs.usda.gov/understory/urban-forest-inventory-and-analysis-database-user-guide" class="external-link">Urban FIA</a> and <a href="https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi" class="external-link">FIA</a>.</p>
+</li>
 <li><p><strong>Temperature Conversions:</strong> functions including <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fahr_to_cel.R" class="external-link">fahr_to_cel()</a>, <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/cel_to_fahr.R" class="external-link">cel_to_fahr()</a>, which convert from degrees Fahrenheit to degrees Celsius, and degrees Celsius to degrees Fahrenheit, respectively.</p></li>
 <li>
 <p><strong>Regular Expressions (regex) in Action</strong></p>
@@ -97,7 +114,6 @@
 <li><p><a href="https://github.com/DHLocke/geoLockeR/blob/main/R/pad_geoid.R" class="external-link">pad_geoid</a> which restores the leading zeros that US Census GEOIDs lose when they are read as numbers, and flags the ones it can’t repair.</p></li>
 </ul>
 </li>
-<li><p><strong>Forest Inventory and Analysis (FIA):</strong> <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R" class="external-link">fia_get()</a> downloads FIA tables from the US Forest Service’s <a href="https://research.fs.usda.gov/products/dataandtools/fia-datamart" class="external-link">FIA DataMart</a>, unzips them into one folder, and keeps a log. It skips files that are already there, so an interrupted download can be picked up again. By default it gets the core tables for the 27 states with Urban FIA plots. <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R" class="external-link">ufia_get()</a> downloads every Urban FIA table from the <a href="https://research.fs.usda.gov/products/dataandtools/urban-datamart" class="external-link">Urban DataMart</a>.</p></li>
 <li>
 <p><strong>Potpourri (strange since the package is <em>already</em> a bag of miscellany):</strong></p>
 <ul>
