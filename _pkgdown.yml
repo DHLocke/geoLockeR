@@ -47,6 +47,11 @@ reference:
   - str_replace_many
   - pad_geoid
 
+- title: Forest Inventory and Analysis (FIA)
+  desc: Download data from the US Forest Service's FIA program.
+  contents:
+  - matches("fia")
+
 - title: Potpourri
   desc: Set up projects, save figures, choose models, and other odds and ends.
   contents:

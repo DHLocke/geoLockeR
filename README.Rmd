@@ -46,7 +46,7 @@ This package relies heavily on:
 
 ## Families of functions
 
-right now there are five main groups of interrelated functions, in no particular order
+right now there are six main groups of interrelated functions, in no particular order
 
 1.  **Spatial Support:** functions including [see_sf()](https://github.com/DHLocke/geoLockeR/blob/main/R/see_sf.R) and [see_spatial()](https://github.com/DHLocke/geoLockeR/blob/main/R/see_spatial.R) identify sf, and sf, sp, raster, terra, and/or stars objects in memory, respectively. [see_crs()](https://github.com/DHLocke/geoLockeR/blob/main/R/see_crs.R) reports the coordinate reference system (CRS) of each one. The [st_parallel()](https://github.com/DHLocke/geoLockeR/blob/main/R/st_parallel.R) parallelizes any st_* function in the sf package to take advantage of multi-core processing for large jobs. This is especially useful for overlay operations like st_intersection. [match_crs()](https://github.com/DHLocke/geoLockeR/blob/main/R/match_crs.R) puts several layers in the same CRS, like st_transform() with st_crs() for many layers at once. Pipe in see_sf() to match every layer in memory: `see_sf() |> match_crs(to = tracts)`.
 
@@ -64,7 +64,9 @@ right now there are five main groups of interrelated functions, in no particular
 
     -   [pad_geoid](https://github.com/DHLocke/geoLockeR/blob/main/R/pad_geoid.R) which restores the leading zeros that US Census GEOIDs lose when they are read as numbers, and flags the ones it can't repair.
 
-5.  **Potpourri (strange since the package is *already* a bag of miscellany):**
+5.  **Forest Inventory and Analysis (FIA):** [fia_get()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R) downloads FIA tables from the US Forest Service's [FIA DataMart](https://research.fs.usda.gov/products/dataandtools/fia-datamart), unzips them into one folder, and keeps a log. It skips files that are already there, so an interrupted download can be picked up again. By default it gets the core tables for the 27 states with Urban FIA plots. [ufia_get()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R) downloads every Urban FIA table from the [Urban DataMart](https://research.fs.usda.gov/products/dataandtools/urban-datamart).
+
+6.  **Potpourri (strange since the package is *already* a bag of miscellany):**
 
     -   [set_up_dirs()](https://github.com/DHLocke/geoLockeR/blob/main/R/set_up_dirs.R) makes commonly-used folders to expedite project set up, and create standardization across projects. It reports the folders that already exist and leaves them alone. This makes it easier to re-use snippets of code from other projects to save out tables and figures.
 

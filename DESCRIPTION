@@ -29,6 +29,7 @@ Imports:
     sf,
     spData,
     stats,
+    utils,
     purrr,
     stringr,
     dplyr,
