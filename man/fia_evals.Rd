@@ -35,6 +35,9 @@ An evaluation (EVALID) is a group of plots that represents one population, for o
 
 \code{ufia_evals()} and \code{fia_evals()} list every evaluation. \code{ufia_eval_meas_year()} and \code{fia_eval_meas_year()} give the years the plots in each one were measured, because a report year summarizes several earlier years of field work.
 }
+\details{
+The types of evaluation (EVAL_TYPE) are listed in \code{\link[=ufia_select_evals]{ufia_select_evals()}} and \code{\link[=fia_select_evals]{fia_select_evals()}}.
+}
 \section{FIA user guides}{
 
 \itemize{
@@ -58,5 +61,5 @@ fia_eval_meas_year('242101')
 Urban FIADB user guide v13.0, section 4.10 (POP_STRATUM_CALC). FIADB user guide v9.4, sections 9.2 (POP_EVAL), 9.5 (POP_EVAL_TYP), and 9.6 (POP_PLOT_STRATUM_ASSGN).
 }
 \seealso{
-\code{\link[=fia_read]{fia_read()}} to read other tables
+\code{\link[=ufia_select_evals]{ufia_select_evals()}} and \code{\link[=fia_select_evals]{fia_select_evals()}} to choose one evaluation for each population
 }

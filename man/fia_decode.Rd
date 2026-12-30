@@ -38,6 +38,8 @@ Most codes get one new column, such as OWNGRPCD_LABEL. The species code SPCD get
 }
 \details{
 Codes are compared as numbers, because some tables store them as 22500.0 and the reference tables as 22500.
+
+\code{\link[=ufia_plots]{ufia_plots()}} and \code{\link[=fia_plots]{fia_plots()}} do this for you, unless \code{decode = FALSE}.
 }
 \section{FIA user guides}{
 

@@ -17,6 +17,8 @@
 #' @details
 #' Codes are compared as numbers, because some tables store them as 22500.0 and the reference tables as 22500.
 #'
+#' [ufia_plots()] and [fia_plots()] do this for you, unless `decode = FALSE`.
+#'
 #' @references
 #' Urban FIADB user guide v13.0, chapter 5 (reference tables). FIADB user guide v9.4, section 2.3 (COUNTY) and chapter 11 (reference tables).
 #'

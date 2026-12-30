@@ -1,4 +1,12 @@
-# geoLockeR 0.1.0
+# geoLockeR 0.2.0 (2026-12-31)
+
+## Urban FIA and FIA
+
+* `ufia_select_evals()` and `fia_select_evals()` choose one evaluation for each population: the latest, or the one closest to a year you choose.
+* `ufia_plots()` and `fia_plots()` get the plots in those evaluations, with the stratum, acres, and adjustment factors needed for estimates.
+* `acs_midyear()` gives the middle year of an American Community Survey 5-year release, for matching an evaluation to Census data.
+
+# geoLockeR 0.1.0 (2026-12-30)
 
 First numbered version.
 

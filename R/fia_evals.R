@@ -15,11 +15,14 @@
 #' @order 3
 #' @export
 #'
+#' @details
+#' The types of evaluation (EVAL_TYPE) are listed in [ufia_select_evals()] and [fia_select_evals()].
+#'
 #' @references
 #' Urban FIADB user guide v13.0, section 4.10 (POP_STRATUM_CALC). FIADB user guide v9.4, sections 9.2 (POP_EVAL), 9.5 (POP_EVAL_TYP), and 9.6 (POP_PLOT_STRATUM_ASSGN).
 #'
 #' @inheritSection fia_get FIA user guides
-#' @seealso [fia_read()] to read other tables
+#' @seealso [ufia_select_evals()] and [fia_select_evals()] to choose one evaluation for each population
 #' @examples
 #' \dontrun{
 #' # which cities have Urban FIA data?

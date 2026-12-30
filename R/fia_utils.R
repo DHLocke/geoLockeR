@@ -1,16 +1,24 @@
-# Helpers shared by the fia_ and ufia_ functions. None of these are exported.
+# Helpers shared by the ufia_ and fia_ functions. None of these are exported.
 
-#' @importFrom dplyr across all_of any_of bind_rows distinct everything filter
-#' @importFrom dplyr inner_join left_join mutate n relocate select summarise
+#' @importFrom dplyr across all_of any_of arrange bind_rows desc distinct
+#' @importFrom dplyr everything filter inner_join left_join mutate n relocate
+#' @importFrom dplyr rename select slice_head slice_max summarise transmute
 NULL
 
 # FIADB column names used inside dplyr verbs, so R CMD check knows about them
 utils::globalVariables(c(
-    '.key', 'CN', 'COUNTYCD', 'COUNTYNM', 'END_INVYR', 'EVALID'
-  , 'EVAL_CN', 'EVAL_DESCR', 'EVAL_DESCRIPTION', 'EVAL_GRP_NAME', 'EVAL_NAME'
-  , 'EVAL_TYP', 'EVAL_TYPE', 'LOCATION_NM', 'MEASYEAR', 'MEAS_YEAR'
+    '.key', 'ADJ_FACTOR_MACR', 'ADJ_FACTOR_MICR', 'ADJ_FACTOR_SUBP'
+  , 'AREA_USED', 'CN', 'COUNTYCD', 'COUNTYNM', 'END_INVYR', 'ESTN_UNIT'
+  , 'ESTN_UNIT_ACRES', 'ESTN_UNIT_CN', 'ESTN_UNIT_DESCR', 'ESTN_UNIT_NAME'
+  , 'EVALID', 'EVAL_CN', 'EVAL_DESCR', 'EVAL_DESCRIPTION', 'EVAL_GRP_NAME'
+  , 'EVAL_NAME', 'EVAL_TYP', 'EVAL_TYPE', 'EXPNS', 'LOCATION_NM', 'MEASYEAR'
+  , 'MEAS_YEAR', 'P1PNTCNT_EU', 'P1POINTCNT', 'P2POINTCNT'
   , 'PLT_CN', 'POPULATION_ACRES', 'POPULATION_NAME', 'PSC_CN', 'REPORT_YEAR'
-  , 'START_INVYR', 'STATECD', 'code_col'
+  , 'START_INVYR', 'STATECD', 'STRATUMCD', 'STRATUM_ACRES', 'STRATUM_CN'
+  , 'STRATUM_DESCR', 'STRATUM_LABEL', 'STRATUM_MACROPLOT_ADJ_FACTOR'
+  , 'STRATUM_MICROPLOT_ADJ_FACTOR', 'STRATUM_NAME', 'STRATUM_PLOT_COUNT'
+  , 'STRATUM_SUBPLOT_ADJ_FACTOR', 'STRATUM_WEIGHT', 'YEAR_GAP'
+  , 'code_col'
 ))
 
 # Tables already read in this session, so each CSV is read from disk only once
@@ -70,4 +78,32 @@ read_fia_csv <- function(path, cols = NULL) {
     , show_col_types = FALSE
     , progress = FALSE
   )
+}
+
+# The tidylog version of a dplyr verb, which prints a summary, or the dplyr one
+# when verbose is FALSE or tidylog is not installed. label names the step.
+fia_verb <- function(fn, verbose, label = NULL) {
+  if (verbose && requireNamespace('tidylog', quietly = TRUE)) {
+    if (!is.null(label)) message('-- ', label)
+    getExportedValue('tidylog', fn)
+  } else {
+    getExportedValue('dplyr', fn)
+  }
+}
+
+# Join a parent table, such as conditions, onto a child table, such as trees,
+# through a foreign key. Only the parent columns the child does not have are
+# added, so there are no .x and .y duplicates. The join is many-to-one, so it
+# stops when a parent key is not unique instead of silently adding rows.
+join_parent <- function(child, parent, by, parent_key = by, type = c('left', 'inner'), label = by, verbose = FALSE) {
+  type <- match.arg(type)
+  if (parent_key != by) parent <- rename(parent, !!by := all_of(parent_key))
+  keep <- c(by, setdiff(names(parent), names(child)))
+  join <- fia_verb(paste0(type, '_join'), verbose, label)
+  join(child, select(parent, all_of(keep)), by = by, relationship = 'many-to-one')
+}
+
+# EVALIDs from the output of the select_evals functions, or as they are
+get_evalids <- function(evals) {
+  unique(as.character(if (is.data.frame(evals)) evals$EVALID else evals))
 }
