@@ -34,7 +34,7 @@ reference:
   - inla_compare
 
 - title: Urban FIA and FIA
-  desc: Download Urban FIA and FIA data. More functions are under active development.
+  desc: Download, read, and label Urban FIA and FIA data, and list the evaluations. More functions are under active development.
   contents:
   - matches("fia")
 

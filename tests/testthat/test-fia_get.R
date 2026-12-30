@@ -106,25 +106,25 @@ test_that("fia_get() stops for DC and for state names", {
 
 quiet_urban <- function(...) suppressMessages(ufia_get(..., tries = 1))
 
-test_that("ufia_get() downloads and unzips the urban tables, into one folder", {
+test_that("ufia_get() downloads and unzips the urban tables, ready to read", {
   url <- file.path(local_datamart(), "FIADB_URBAN_ENTIRE_CSV.zip")
   dir <- file.path(withr::local_tempdir(), "urban")
   out <- quiet_urban(dir, url = url)
   expect_equal(out$status, "ok")
   expect_setequal(list.files(dir, all.files = TRUE, no.. = TRUE), c("ID_PLOT.csv", "ID_TREE.csv"))
-  expect_equal(read.csv(file.path(dir, "ID_TREE.csv"))$from, "FIADB_URBAN_ENTIRE_CSV")
+  expect_equal(ufia_read("ID_TREE", dir = dir)$from, "FIADB_URBAN_ENTIRE_CSV")
 })
 
-test_that("ufia_get() leaves tables alone unless told to overwrite", {
+test_that("ufia_get() leaves tables alone unless told to overwrite, then reads the new ones", {
   url <- file.path(local_datamart(), "FIADB_URBAN_ENTIRE_CSV.zip")
   dir <- withr::local_tempdir()
   write.csv(data.frame(from = "old"), file.path(dir, "ID_PLOT.csv"), row.names = FALSE)
 
   expect_equal(quiet_urban(dir = dir)$status, "skipped")
-  expect_equal(read.csv(file.path(dir, "ID_PLOT.csv"))$from, "old")
+  expect_equal(ufia_read("ID_PLOT", dir = dir)$from, "old")
 
   expect_equal(quiet_urban(dir, url = url, overwrite = TRUE, keep_zips = TRUE)$status, "ok")
-  expect_equal(read.csv(file.path(dir, "ID_PLOT.csv"))$from, "FIADB_URBAN_ENTIRE_CSV")
+  expect_equal(ufia_read("ID_PLOT", dir = dir)$from, "FIADB_URBAN_ENTIRE_CSV")
   expect_equal(list.files(file.path(dir, "_zips")), "FIADB_URBAN_ENTIRE_CSV.zip")
 })
 

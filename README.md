@@ -30,7 +30,7 @@ devtools::install_github("DHLocke/geoLockeR")
 This package relies heavily on:
 
 - The [`tidyverse`](http://tidyverse.org/) packages, namely `dplyr`,
-  `purrr`, `stringr`, `tibble`, and `ggplot2`
+  `purrr`, `stringr`, `readr`, `tibble`, and `ggplot2`
 - The [`sf`](https://github.com/r-spatial/sf) for spatial data handling
   and [`spData`](https://jakubnowosad.com/spData/) packages spatial data
   in examples.
@@ -107,7 +107,15 @@ particular order
         [ufia_get()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R)
         and
         [fia_get()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R)
-    2.  checking which evaluations exist and when plots were measured
+    2.  checking which evaluations exist and when plots were measured,
+        with
+        [ufia_evals()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R)
+        and
+        [fia_evals()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R),
+        and
+        [ufia_eval_meas_year()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R)
+        and
+        [fia_eval_meas_year()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R)
     3.  choosing evaluations for each state or city
     4.  getting the plot data
     5.  getting the conditions (for area) or the trees
@@ -115,8 +123,17 @@ particular order
     7.  estimating totals or ratios, with standard errors
     8.  linking plots to Census tracts or other polygons
 
-    This is under active development. The download functions are the
-    only ones available so far.
+    [ufia_read()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_read.R)
+    and
+    [fia_read()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_read.R)
+    read the tables, and
+    [ufia_decode()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_decode.R)
+    and
+    [fia_decode()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_decode.R)
+    label the codes.
+
+    This is under active development. Steps iii to viii are not
+    available yet.
 
     More information is in the user guides for [Urban
     FIA](https://research.fs.usda.gov/understory/urban-forest-inventory-and-analysis-database-user-guide)

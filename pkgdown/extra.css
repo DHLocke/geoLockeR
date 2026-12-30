@@ -1,0 +1,6 @@
+/* Number nested lists i, ii, iii, like GitHub does. The site numbers each list
+   in its own style attribute, so this needs !important. */
+ol ol {
+  list-style-type: lower-roman !important;
+  margin-bottom: 1rem;
+}

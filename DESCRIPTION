@@ -1,6 +1,6 @@
 Package: geoLockeR
 Title: Utilities for Spatial and Other Analysis Workflows
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: 
     person("Dexter", "Locke", , "dexter.locke@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0003-2704-9720"))
@@ -32,9 +32,10 @@ Imports:
     utils,
     purrr,
     stringr,
-    dplyr,
+    dplyr (>= 1.1.0),
     tibble,
     ggplot2,
+    readr,
     parallel,
     rlang,
     cli
