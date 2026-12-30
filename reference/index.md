@@ -37,12 +37,28 @@ where this site is built.
 
 ## Urban FIA and FIA
 
-Download Urban FIA and FIA data. More functions are under active
-development.
+Download, read, and label Urban FIA and FIA data, and list the
+evaluations. More functions are under active development.
 
-- [`fia_get()`](https://dhlocke.github.io/geoLockeR/reference/fia_get.md)
-  [`ufia_get()`](https://dhlocke.github.io/geoLockeR/reference/fia_get.md)
-  : Download standard and Urban FIA tables
+- [`ufia_decode()`](https://dhlocke.github.io/geoLockeR/reference/fia_decode.md)
+  [`fia_decode()`](https://dhlocke.github.io/geoLockeR/reference/fia_decode.md)
+  : Add labels to Urban FIA and FIA codes
+- [`ufia_evals()`](https://dhlocke.github.io/geoLockeR/reference/fia_evals.md)
+  [`ufia_eval_meas_year()`](https://dhlocke.github.io/geoLockeR/reference/fia_evals.md)
+  [`fia_evals()`](https://dhlocke.github.io/geoLockeR/reference/fia_evals.md)
+  [`fia_eval_meas_year()`](https://dhlocke.github.io/geoLockeR/reference/fia_evals.md)
+  : List Urban FIA and FIA evaluations
+- [`ufia_get()`](https://dhlocke.github.io/geoLockeR/reference/fia_get.md)
+  [`fia_get()`](https://dhlocke.github.io/geoLockeR/reference/fia_get.md)
+  : Download Urban FIA and FIA tables
+- [`ufia_read()`](https://dhlocke.github.io/geoLockeR/reference/fia_read.md)
+  [`ufia_clear_cache()`](https://dhlocke.github.io/geoLockeR/reference/fia_read.md)
+  [`fia_read()`](https://dhlocke.github.io/geoLockeR/reference/fia_read.md)
+  [`fia_clear_cache()`](https://dhlocke.github.io/geoLockeR/reference/fia_read.md)
+  : Read Urban FIA and FIA tables
+- [`ufia_ref_map`](https://dhlocke.github.io/geoLockeR/reference/fia_ref_map.md)
+  [`fia_ref_map`](https://dhlocke.github.io/geoLockeR/reference/fia_ref_map.md)
+  : Which reference table explains each Urban FIA and FIA code
 
 ## Temperature conversions
 

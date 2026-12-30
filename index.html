@@ -14,7 +14,8 @@
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><script src="extra.js"></script><meta property="og:title" content="Utilities for Spatial and Other Analysis Workflows">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
+<script src="extra.js"></script><meta property="og:title" content="Utilities for Spatial and Other Analysis Workflows">
 <meta name="description" content="Its where I keep my valuables, in a geoLockeR. Utilities commonly used by the author are grouped by theme.">
 <meta property="og:description" content="Its where I keep my valuables, in a geoLockeR. Utilities commonly used by the author are grouped by theme.">
 <meta property="og:image" content="https://dhlocke.github.io/geoLockeR/logo.svg">
@@ -27,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="index.html">geoLockeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,6 +38,7 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -72,7 +74,7 @@
 </h2>
 <p>This package relies heavily on:</p>
 <ul>
-<li>The <a href="http://tidyverse.org/" class="external-link"><code>tidyverse</code></a> packages, namely <code>dplyr</code>, <code>purrr</code>, <code>stringr</code>, <code>tibble</code>, and <code>ggplot2</code>
+<li>The <a href="http://tidyverse.org/" class="external-link"><code>tidyverse</code></a> packages, namely <code>dplyr</code>, <code>purrr</code>, <code>stringr</code>, <code>readr</code>, <code>tibble</code>, and <code>ggplot2</code>
 </li>
 <li>The <a href="https://github.com/r-spatial/sf" class="external-link"><code>sf</code></a> for spatial data handling and <a href="https://jakubnowosad.com/spData/" class="external-link"><code>spData</code></a> packages spatial data in examples.</li>
 <li>There are functions for graphing and extracting tables from model objects created by the <a href="https://www.r-inla.org/" class="external-link"><code>INLA</code></a> package.</li>
@@ -93,7 +95,8 @@
 <ol style="list-style-type: decimal">
 <li>downloading tables, with <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R" class="external-link">ufia_get()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_get.R" class="external-link">fia_get()</a>
 </li>
-<li>checking which evaluations exist and when plots were measured</li>
+<li>checking which evaluations exist and when plots were measured, with <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R" class="external-link">ufia_evals()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R" class="external-link">fia_evals()</a>, and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R" class="external-link">ufia_eval_meas_year()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R" class="external-link">fia_eval_meas_year()</a>
+</li>
 <li>choosing evaluations for each state or city</li>
 <li>getting the plot data</li>
 <li>getting the conditions (for area) or the trees</li>
@@ -101,7 +104,8 @@
 <li>estimating totals or ratios, with standard errors</li>
 <li>linking plots to Census tracts or other polygons</li>
 </ol>
-<p>This is under active development. The download functions are the only ones available so far.</p>
+<p><a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_read.R" class="external-link">ufia_read()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_read.R" class="external-link">fia_read()</a> read the tables, and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_decode.R" class="external-link">ufia_decode()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_decode.R" class="external-link">fia_decode()</a> label the codes.</p>
+<p>This is under active development. Steps iii to viii are not available yet.</p>
 <p>More information is in the user guides for <a href="https://research.fs.usda.gov/understory/urban-forest-inventory-and-analysis-database-user-guide" class="external-link">Urban FIA</a> and <a href="https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi" class="external-link">FIA</a>.</p>
 </li>
 <li><p><strong>Temperature Conversions:</strong> functions including <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fahr_to_cel.R" class="external-link">fahr_to_cel()</a>, <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/cel_to_fahr.R" class="external-link">cel_to_fahr()</a>, which convert from degrees Fahrenheit to degrees Celsius, and degrees Celsius to degrees Fahrenheit, respectively.</p></li>
