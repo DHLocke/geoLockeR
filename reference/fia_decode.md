@@ -65,6 +65,11 @@ have labels are left alone.
 Codes are compared as numbers, because some tables store them as 22500.0
 and the reference tables as 22500.
 
+[`ufia_plots()`](https://dhlocke.github.io/geoLockeR/reference/fia_plots.md)
+and
+[`fia_plots()`](https://dhlocke.github.io/geoLockeR/reference/fia_plots.md)
+do this for you, unless `decode = FALSE`.
+
 ## FIA user guides
 
 - [Urban Forest Inventory and Analysis Database user

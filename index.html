@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="index.html">geoLockeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,7 +79,7 @@
 <li>The <a href="https://github.com/r-spatial/sf" class="external-link"><code>sf</code></a> for spatial data handling and <a href="https://jakubnowosad.com/spData/" class="external-link"><code>spData</code></a> packages spatial data in examples.</li>
 <li>There are functions for graphing and extracting tables from model objects created by the <a href="https://www.r-inla.org/" class="external-link"><code>INLA</code></a> package.</li>
 <li>The <a href="https://stat.ethz.ch/R-manual/R-devel/library/parallel/doc/parallel.pdf" class="external-link"><code>parallel</code></a> is used for the <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/st_parallel.R" class="external-link">st_parallel()</a> function which takes any <a href="https://github.com/r-spatial/sf" class="external-link"><code>sf</code></a> function and parallelizes them, to process large jobs faster over multiple cores.</li>
-<li>Some packages are only needed for certain functions: <code>INLA</code> for the INLA functions, and <code>performance</code>, <code>ggeffects</code>, and <code>insight</code> for <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/select_and_plot_mod.R" class="external-link">select_and_plot_mod()</a>.</li>
+<li>Some packages are only needed for certain functions: <code>INLA</code> for the INLA functions, and <code>performance</code>, <code>ggeffects</code>, and <code>insight</code> for <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/select_and_plot_mod.R" class="external-link">select_and_plot_mod()</a>. The Urban FIA and FIA functions report on each join when <code>tidylog</code> is installed.</li>
 </ul>
 </div>
 <div class="section level2">
@@ -97,15 +97,17 @@
 </li>
 <li>checking which evaluations exist and when plots were measured, with <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R" class="external-link">ufia_evals()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R" class="external-link">fia_evals()</a>, and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R" class="external-link">ufia_eval_meas_year()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R" class="external-link">fia_eval_meas_year()</a>
 </li>
-<li>choosing evaluations for each state or city</li>
-<li>getting the plot data</li>
+<li>choosing evaluations for each state or city, with <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_select_evals.R" class="external-link">ufia_select_evals()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_select_evals.R" class="external-link">fia_select_evals()</a>
+</li>
+<li>getting the plot data, with <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_plots.R" class="external-link">ufia_plots()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_plots.R" class="external-link">fia_plots()</a>
+</li>
 <li>getting the conditions (for area) or the trees</li>
 <li>filtering conditions or trees and summing them to plots</li>
 <li>estimating totals or ratios, with standard errors</li>
 <li>linking plots to Census tracts or other polygons</li>
 </ol>
 <p><a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_read.R" class="external-link">ufia_read()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_read.R" class="external-link">fia_read()</a> read the tables, and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_decode.R" class="external-link">ufia_decode()</a> and <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fia_decode.R" class="external-link">fia_decode()</a> label the codes.</p>
-<p>This is under active development. Steps iii to viii are not available yet.</p>
+<p>This is under active development. Steps v to viii are not available yet.</p>
 <p>More information is in the user guides for <a href="https://research.fs.usda.gov/understory/urban-forest-inventory-and-analysis-database-user-guide" class="external-link">Urban FIA</a> and <a href="https://research.fs.usda.gov/understory/forest-inventory-and-analysis-database-user-guide-nfi" class="external-link">FIA</a>.</p>
 </li>
 <li><p><strong>Temperature Conversions:</strong> functions including <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/fahr_to_cel.R" class="external-link">fahr_to_cel()</a>, <a href="https://github.com/DHLocke/geoLockeR/blob/main/R/cel_to_fahr.R" class="external-link">cel_to_fahr()</a>, which convert from degrees Fahrenheit to degrees Celsius, and degrees Celsius to degrees Fahrenheit, respectively.</p></li>

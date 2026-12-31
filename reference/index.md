@@ -37,8 +37,8 @@ where this site is built.
 
 ## Urban FIA and FIA
 
-Download, read, and label Urban FIA and FIA data, and list the
-evaluations. More functions are under active development.
+Download, read, and label Urban FIA and FIA data, choose evaluations,
+and get their plots. More functions are under active development.
 
 - [`ufia_decode()`](https://dhlocke.github.io/geoLockeR/reference/fia_decode.md)
   [`fia_decode()`](https://dhlocke.github.io/geoLockeR/reference/fia_decode.md)
@@ -51,6 +51,9 @@ evaluations. More functions are under active development.
 - [`ufia_get()`](https://dhlocke.github.io/geoLockeR/reference/fia_get.md)
   [`fia_get()`](https://dhlocke.github.io/geoLockeR/reference/fia_get.md)
   : Download Urban FIA and FIA tables
+- [`ufia_plots()`](https://dhlocke.github.io/geoLockeR/reference/fia_plots.md)
+  [`fia_plots()`](https://dhlocke.github.io/geoLockeR/reference/fia_plots.md)
+  : Get the Urban FIA or FIA plots in an evaluation
 - [`ufia_read()`](https://dhlocke.github.io/geoLockeR/reference/fia_read.md)
   [`ufia_clear_cache()`](https://dhlocke.github.io/geoLockeR/reference/fia_read.md)
   [`fia_read()`](https://dhlocke.github.io/geoLockeR/reference/fia_read.md)
@@ -59,6 +62,10 @@ evaluations. More functions are under active development.
 - [`ufia_ref_map`](https://dhlocke.github.io/geoLockeR/reference/fia_ref_map.md)
   [`fia_ref_map`](https://dhlocke.github.io/geoLockeR/reference/fia_ref_map.md)
   : Which reference table explains each Urban FIA and FIA code
+- [`ufia_select_evals()`](https://dhlocke.github.io/geoLockeR/reference/fia_select_evals.md)
+  [`fia_select_evals()`](https://dhlocke.github.io/geoLockeR/reference/fia_select_evals.md)
+  [`acs_midyear()`](https://dhlocke.github.io/geoLockeR/reference/fia_select_evals.md)
+  : Choose one Urban FIA or FIA evaluation for each population
 
 ## Temperature conversions
 

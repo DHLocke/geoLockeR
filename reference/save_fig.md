@@ -73,5 +73,5 @@ save_fig(p, 'weight_by_mpg', w = 6, h = 6, dir = fig_dir, prefix = '05b_')
 
 
 list.files(fig_dir)
-#> [1] "05b_weight_by_mpg_2026-12-30.png" "weight_by_mpg_2026-12-30.png"    
+#> [1] "05b_weight_by_mpg_2026-12-31.png" "weight_by_mpg_2026-12-31.png"    
 ```

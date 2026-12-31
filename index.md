@@ -40,6 +40,8 @@ This package relies heavily on:
 - Some packages are only needed for certain functions: `INLA` for the
   INLA functions, and `performance`, `ggeffects`, and `insight` for
   [select_and_plot_mod()](https://github.com/DHLocke/geoLockeR/blob/main/R/select_and_plot_mod.R).
+  The Urban FIA and FIA functions report on each join when `tidylog` is
+  installed.
 
 ## Families of functions
 
@@ -110,8 +112,14 @@ particular order
         [ufia_eval_meas_year()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R)
         and
         [fia_eval_meas_year()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_evals.R)
-    3.  choosing evaluations for each state or city
-    4.  getting the plot data
+    3.  choosing evaluations for each state or city, with
+        [ufia_select_evals()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_select_evals.R)
+        and
+        [fia_select_evals()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_select_evals.R)
+    4.  getting the plot data, with
+        [ufia_plots()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_plots.R)
+        and
+        [fia_plots()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_plots.R)
     5.  getting the conditions (for area) or the trees
     6.  filtering conditions or trees and summing them to plots
     7.  estimating totals or ratios, with standard errors
@@ -126,8 +134,8 @@ particular order
     [fia_decode()](https://github.com/DHLocke/geoLockeR/blob/main/R/fia_decode.R)
     label the codes.
 
-    This is under active development. Steps iii to viii are not
-    available yet.
+    This is under active development. Steps v to viii are not available
+    yet.
 
     More information is in the user guides for [Urban
     FIA](https://research.fs.usda.gov/understory/urban-forest-inventory-and-analysis-database-user-guide)

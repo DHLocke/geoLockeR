@@ -1,6 +1,24 @@
 # Changelog
 
-## geoLockeR 0.1.0
+## geoLockeR 0.2.0 (2026-12-31)
+
+### Urban FIA and FIA
+
+- [`ufia_select_evals()`](https://dhlocke.github.io/geoLockeR/reference/fia_select_evals.md)
+  and
+  [`fia_select_evals()`](https://dhlocke.github.io/geoLockeR/reference/fia_select_evals.md)
+  choose one evaluation for each population: the latest, or the one
+  closest to a year you choose.
+- [`ufia_plots()`](https://dhlocke.github.io/geoLockeR/reference/fia_plots.md)
+  and
+  [`fia_plots()`](https://dhlocke.github.io/geoLockeR/reference/fia_plots.md)
+  get the plots in those evaluations, with the stratum, acres, and
+  adjustment factors needed for estimates.
+- [`acs_midyear()`](https://dhlocke.github.io/geoLockeR/reference/fia_select_evals.md)
+  gives the middle year of an American Community Survey 5-year release,
+  for matching an evaluation to Census data.
+
+## geoLockeR 0.1.0 (2026-12-30)
 
 First numbered version.
 

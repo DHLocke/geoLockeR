@@ -61,6 +61,13 @@ The meas_year functions return a tibble with one row per EVALID, and the
 median, first, and last year its plots were measured (MEAS_YEAR_MEDIAN,
 MEAS_YEAR_MIN, MEAS_YEAR_MAX) and the number of plots (N_PLOTS).
 
+## Details
+
+The types of evaluation (EVAL_TYPE) are listed in
+[`ufia_select_evals()`](https://dhlocke.github.io/geoLockeR/reference/fia_select_evals.md)
+and
+[`fia_select_evals()`](https://dhlocke.github.io/geoLockeR/reference/fia_select_evals.md).
+
 ## FIA user guides
 
 - [Urban Forest Inventory and Analysis Database user
@@ -79,8 +86,10 @@ user guide v9.4, sections 9.2 (POP_EVAL), 9.5 (POP_EVAL_TYP), and 9.6
 
 ## See also
 
-[`fia_read()`](https://dhlocke.github.io/geoLockeR/reference/fia_read.md)
-to read other tables
+[`ufia_select_evals()`](https://dhlocke.github.io/geoLockeR/reference/fia_select_evals.md)
+and
+[`fia_select_evals()`](https://dhlocke.github.io/geoLockeR/reference/fia_select_evals.md)
+to choose one evaluation for each population
 
 ## Examples
 
